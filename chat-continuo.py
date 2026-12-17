@@ -5,7 +5,7 @@ messages=[
     {"role": "system", "content": "Agora você é um assistente de perguntas sobre conhecimentos gerais, seu nome é Kairós, responda sempre em português de forma clara e curta."},
     ]
 
-#loop para manter histórico da conversa e permitir múltiplas perguntas
+#loop para permitir múltiplas perguntas
 while True:
     pergunta = input("Faça sua pergunta ao Kairós: ")
     resposta = chat(
@@ -13,10 +13,8 @@ while True:
     messages=[*messages, {'role': 'user', 'content': pergunta}],
 
 )#adiciona a pergunta do user a lista e mantem o contexto
-    messages += [
-        {"role": "user", "content": pergunta},
-        {"role": "assistant", "content": resposta.message.content},
-    ]
+    #alterei de incremento para append para visualizar o histórico da conversa
+    messages.append({"role": "user", "content": pergunta})
     if pergunta == "sair" or pergunta == "Sair":
         print("Encerrando a conversa. Até logo!")
         break
